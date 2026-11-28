@@ -25,16 +25,23 @@
 \newcommand{\Ad}{\operatorname{Ad}}
 
 \title{\textbf{Complete Record Edges, Path Holonomy, and Recovery-Correctable Readouts}\\
-\large Tau Core Technical Paper II (Series Paper III)}
+\large Tau Core Foundation Paper III}
 \author{Jozsef Olcsak\\\small Independent researcher\\{\small ORCID: \href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}}}
-\date{Last revised: 14 November 2026}
+\date{Last revised: 28 November 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We isolate the finite record-transport problem of Tau Core (Technical Paper~II / Series Paper~III): under what conditions can a source-side action separation be identified exactly with an observer-carrier Uhlmann chord? A reversible \emph{complete record edge} is a source-owned, trace- and dagger-preserving relation between occupied finite record algebras sharing one action unit and no terminal bypass; primitive-defect extensivity then forces an exact Trace--Gram law on its endpoint pair, while composable edges form a groupoid whose endpoint-only descent holds exactly when relative holonomy is null or Uhlmann-gauge. Separating reversibility from irreversible CPTP transport, an explicit three-qubit bit-flip code demonstrates exact Petz-type recovery and Uhlmann-chord preservation on an occupied logical operator system, whereas commuting records alone cannot distinguish reversible transport from dephasing. This yields the seven-part \texttt{FOC-7} occupation certificate and an explicit diamond-norm Uhlmann-chord loss bound for approximate recovery. These representation and identifiability theorems do not prove that a physical parent source creates or occupies complete edges, that a laboratory carrier realizes the common-action law, or empirical validation of Tau Core.
+We isolate the finite record-transport problem of Tau Core (Foundation Paper~III): under what declared hypotheses can a source-side action separation be identified with an observer-carrier Uhlmann chord? A reversible \emph{complete record edge} is a source-owned, trace- and dagger-preserving relation between occupied finite record algebras sharing one action unit and no terminal bypass; conditionally assuming finite recovery completeness $x_A=F(x_Q)$, unit local slope $F'(0)=1$, and primitive-defect extensivity on a rank-$\ge 2$ orthogonal slot domain, Cauchy linearity yields a finite Trace--Gram law on its endpoint pair, while composable edges form a groupoid whose endpoint-only descent holds when relative holonomy is null or Uhlmann-gauge. Separating reversibility from irreversible CPTP transport, an explicit three-qubit bit-flip code demonstrates exact Petz-type recovery and Uhlmann-chord preservation on an occupied logical operator system, whereas commuting records alone cannot distinguish reversible transport from dephasing. This yields the seven-part \texttt{FOC-7} occupation certificate and an explicit diamond-norm Uhlmann-chord loss bound for approximate recovery. These representation and identifiability theorems do not prove that a physical parent source creates or occupies complete edges, that a laboratory carrier realizes the common-action law, or empirical validation of Tau Core.
 \end{abstract}
+
+\begin{center}
+\fbox{\begin{minipage}{.92\linewidth}\small
+\textbf{Series revision and scope note (28 November 2026).}
+To eliminate series-title overlap with Technical Companions \texttt{TD-I} and \texttt{TD-II}, this manuscript is titled \emph{Foundation Paper~III} throughout (and Series Paper~II is cited as \emph{Foundation Paper~II}). Under the November 2026 corpus audit (\texttt{D1}--\texttt{D3}, \texttt{C23}--\texttt{C27}), the finite Trace--Gram identity is stated explicitly as conditional on assumed finite recovery completeness and primitive extensivity, Table~\ref{tab:recovery-budget} is corrected ($23.70\%$), and the former ``single ontic postulate (\texttt{POST-OCC-NU1})'' shorthand is withdrawn in favor of the explicit complete-edge premises \textup{(E1)--(E5)} and \texttt{FOC-7} clauses \textup{(F1)--(F7)} (\texttt{NATURE\_LEVEL\_CLOSURE = false}).
+\end{minipage}}
+\end{center}
 
 \paragraph{Inherited morphology terminology.}
 Following Foundation Paper I, $B_\tau^{\rm base}$ is the pre-readout
@@ -65,7 +72,7 @@ calibration or constitutive modulus hidden by the seed-only decoder.
 
 \textbf{Inputs from earlier papers:} Paper I supplies the common
 morphology-conditioned readout architecture and finite action variable;
-Technical Paper I (series Paper II) supplies a frozen typed source signature
+Foundation Paper II supplies a frozen typed source signature
 and occupied support. Their unrestricted physical realization and occupation
 remain open.
 
@@ -272,13 +279,15 @@ assigning separate functions \(F_\alpha\) to blocks would not imply a common
 finite law.
 
 \begin{lemma}[Trace--Gram response on the admissible domain]
-If Eq.~\eqref{eq:finite-recovery-completeness} is continuous, has local unit
-\(F'(0)=1\), and satisfies Eq.~\eqref{eq:primitive-extensivity} on a connected
-admissible interval, then \(F(Y)=Y\) throughout that interval.
+Assume the packet admits at least two independent orthogonal source slots so that
+\(\mathcal D_2\) contains a square \([0,\delta)^2\) (\(\delta>0\)). If
+Eq.~\eqref{eq:finite-recovery-completeness} is continuous, has local unit
+\(F'(0)=1\), and satisfies Eq.~\eqref{eq:primitive-extensivity} on the
+resulting connected admissible interval, then \(F(Y)=Y\) throughout that interval.
 \end{lemma}
 \begin{proof}
-The restricted Cauchy equation gives rational homogeneity on every admissible
-subinterval.  Continuity extends it to real arguments.  Hence \(F(Y)=cY\),
+Because \([0,\delta)^2\subset\mathcal D_2\), Cauchy's additive equation holds
+for independent small increments \(Y_1,Y_2\in[0,\delta)\) and iterates across overlapping subintervals to give rational homogeneity on the connected admissible interval. Continuity extends homogeneity to real arguments, yielding \(F(Y)=cY\),
 and \(F'(0)=1\) fixes \(c=1\).
 \end{proof}
 
@@ -374,14 +383,16 @@ existence or invertibility.
 \end{definition}
 
 \begin{proposition}[Exact finite identity on a complete edge]
-On a finite recovery-complete, primitive-extensive packet, every occupied
-complete edge restricts to a faithful trace-preserving \(*\)-isomorphism
+Assume a packet satisfies finite recovery completeness
+Eq.~\eqref{eq:finite-recovery-completeness} with \(F'(0)=1\) and rank-\(\ge 2\)
+primitive extensivity Eq.~\eqref{eq:primitive-extensivity}. Then every occupied
+complete edge \textup{(E1)--(E5)} restricts to a faithful trace-preserving \(*\)-isomorphism
 \begin{equation}
  \Pi_e:\mathcal A_{Q,u}\to\mathcal A_{Q,v},\qquad
  \tau_v(\Pi_e(a))=\tau_u(a),
  \label{eq:trace-preserving-isomorphism}
 \end{equation}
-whose standard-form lift is isometric.  For its supported endpoint pair,
+whose standard-form lift is isometric, and conditionally on those premises its supported endpoint pair satisfies
 \begin{equation}
  \boxed{\frac{\mathcal X_s(e)}{\Astar}
  =\min_U\lVert W_v-W_uU\rVert_{\HS}^2
@@ -930,7 +941,7 @@ Target chord \(x_*\) & Recovery error \(\eta\) & Maximum chord loss & Fractional
 \midrule
 1.00 & \(10^{-2}\) & 0.36 & 36.0\%\\
 1.00 & \(10^{-3}\) & 0.1225 & 12.25\%\\
-0.25 & \(10^{-3}\) & 0.0592 & 23.68\%\\
+0.25 & \(10^{-3}\) & 0.0592 & 23.70\%\\
 0.25 & \(10^{-4}\) & 0.0196 & 7.84\%\\
 \bottomrule
 \end{tabular}
@@ -1138,59 +1149,19 @@ and braid-holonomy statements of this paper are unchanged.
 \label{sec:downstream-interface-paperiii}
 
 % BEGIN OBSERVER UPDATE 20260914
-\subsection{Observer realization: inherited results and physical boundary}
+\paragraph{Observer realization boundary (owned by Technical Companion TD-II and Foundation Paper~VI).}
 \label{sec:observer-update-20260914}
-The current observer programme distinguishes a conditional mathematical
-construction from an occupied physical measuring system. The source order
-remains base plus one universal seed, stabilized morphological response,
-observer--source restriction, shared descriptor, and resolved terminal
-readouts. Neither a detector nor an empirical residual constructs the parent
-body backwards. Dynamics below concern downstream subsystems only.
-
-Technical Paper TD-II (Body-to-Readout Derivation) owns the following
-results. The existing joint source action fixes static and frequency-dependent
-response together. Variation of the BRAC potential couples to the field
-square; a linear field coupling is a distinct comparator unless derived by
-expansion about an occupied background. Fixed canonical means select a unique
-coherent state in a finite positive harmonic packet only if there is no excess
-fluctuation energy. This is a free/asymptotic preparation statement, not the
-ground state of an interacting detector. For the existing coupled harmonic
-pair, the joint ground is pure but either local subsystem is mixed, with its
-covariance fixed by the complete joint Hamiltonian.
-
-These are conditional derivations and internal numerical checks. The actual
-observer--source context, physical preparation process, kinetic/energy
-calibration and stable operational resolution remain unproved. The existing
-ORA-T1 selector conditionally chooses stable quantizers when the occupied
-context, admissible partition family and positive closure barrier are supplied;
-it does not establish those physical premises. A computed ground state is not
-a preparation mechanism, and a covariance or optimal abstract measurement is
-not an implemented stable quantizer $Q_{OS}$.
-
-\paragraph{Ownership and use.}
-Technical Paper TD-II owns the contact, state and covariance derivations;
-Foundation Papers IV, V and VI retain physical-selection, clock-descent and
-quantum-readout ownership, respectively. This paper imports only the
-consequences within its record-transport scope. No observational dataset,
-baseline, frozen coefficient, score or empirical conclusion is revised here.
-
-\paragraph{Consequence for this paper.}
-The occupied observer--source context is relational instance data, not a uniquely selected observer identity inferred from the universal seed alone. Physical source realization and record preparation remain separate from conditional closure.
+Contact, coherent-state preparation, and coupled harmonic subsystem covariance are owned by Technical Companion~TD-II, while operational instrument/quantizer structure ($Q_{OS}$) is owned by Foundation Paper~VI; occupied observer--source incidence remains relational instance data rather than a consequence of record transport, and no empirical baseline or score is changed.
 % END OBSERVER UPDATE 20260914
 
 % BEGIN LAB UPDATE 20260915
-\subsection{Finite source-to-readout implementation and its scope}
-The current finite laboratory is a reproducible implementation, not a new Nature-selection theorem. The modular prior uses real ratios $\exp(x_b-x_a)$, whose oriented cycle products telescope to one; it is therefore not a construction of nontrivial Bargmann phase, non-Abelian holonomy or physical curvature. The complex action's global phase circle likewise does not by itself supply a phase-sensitive detector.
-\paragraph{Ownership and reproducibility.}
-Technical Paper TD-I owns the finite minimum/Hessian example, TD-II its ordered access and contact reduction, and TD-III its conditional propagation boundary. Code, declared priors, adverse controls and provenance are available at \url{https://github.com/tau-core-research/tau-core-theory/tree/main/experiments/seed_evolution_lab}. Numerical tests are internal evidence only; no published empirical score is changed.
+\paragraph{Finite laboratory scope (owned by Technical Companions TD-I--TD-III).}
+Finite quartic minimum/Hessian examples, real-ratio telescoping cycle controls, and propagation checks are owned by Technical Companions~TD-I--TD-III (\url{https://github.com/tau-core-research/tau-core-theory/tree/main/experiments/seed_evolution_lab}) as internal numerical diagnostics rather than Nature-selection proofs.
 % END LAB UPDATE 20260915
 
 % BEGIN STATE UPDATE 20260918
-\subsection{Source identification and recovery}
-The current observer audit separates a conditional forward construction from physical source selection. A frozen body, occupied observer incidence, preparation, complete instrument and stable resolution can determine records without selecting those inputs from Nature. Equal effects do not fix postmeasurement states, and symmetry within a chosen interaction family does not exclude other symmetric couplings. The occupied observer--source context is relational instance data, not a uniquely selected observer identity inferred from the universal seed alone. Physical source realization and record preparation remain separate from conditional closure.
-
-\paragraph{Dependency and claim ownership.}
-Foundation VI and TD-II own the finite instrument/access proof; Foundation IV and TD-0 retain physical source selection; Foundation V, the temporalization synthesis and TD-I own the gradient/inertial distinction. Canonical assumptions, countermodels and calibration audits are in \url{https://github.com/tau-core-research/tau-core-theory/blob/main/docs/tau_rqm_instrument_to_record_bridge_001.md}. No physical seed, Nature occupation or Tau-exclusive observation is established by this update.
+\paragraph{Source identification and recovery boundary (owned by Foundation Papers~IV--VI).}
+Foundation Paper~VI and TD-II own finite instrument/access proofs, Foundation Paper~IV and TD-0 own physical source selection, and Foundation Paper~V and TD-I own the gradient/inertial distinction (\url{https://github.com/tau-core-research/tau-core-theory/blob/main/docs/tau_rqm_instrument_to_record_bridge_001.md}); equal terminal effects do not fix postmeasurement states or prove Nature occupation.
 % END STATE UPDATE 20260918
 
 % BEGIN PAIR READOUT UPDATE 20260927
@@ -1200,9 +1171,9 @@ This is a conditional example of preparation and joint access after body stabili
 Physical preparation, detector/clock calibration and stable $Q_{OS}$ remain assumptions; no Tau-exclusive observation follows.
 % END PAIR READOUT UPDATE 20260927
 
-\subsection{Canonical \texorpdfstring{$K_4$}{K4} spinor-projector chordal witness (\texttt{FOC7-ID1}, \texttt{U1}, \texttt{F1})}
+\subsection{Regular-simplex \texorpdfstring{$K_4$}{K4} spinor-projector chordal example}
 \label{sec:paperiii-k4-chordal-20261114}
-On the canonical tetrahedral carrier $K_4$ selected upstream in Foundation Paper~IV (\texttt{UPR-P1*}), Chung's normalized Laplacian coincides with the Clifford Gram matrix ($\widehat{\Delta}_{K_4}=\frac{4}{3}P_\perp=G_{\mathrm{Cl}}$, Theorems~\texttt{U1} and~\texttt{F1}), fixing the rank-one spinor projector $\Pi^2=\Pi\in\mathcal{P}_1(M_2(\mathbb{C}))$ at $r_{\mathrm{seed}}=1/4$. On this finite $M_2(\mathbb{C})$ packet, the body--Uhlmann chordal identity $x_A=x_Q=2(1-\sqrt{F})$ holds to machine precision ($<10^{-16}$) alongside an explicit non-Markovian CP-divisibility backflow witness $\Delta_{\mathrm{NM}}=0.5177>0$ (\texttt{FOC7-ID1}, \texttt{F20}), providing an internal finite model of \texttt{FOC-7} without proving physical edge occupation in Nature (\texttt{POST-OCC-NU1}).
+On the tetrahedral carrier $K_4$ studied upstream in Foundation Paper~IV, Chung's normalized Laplacian $\widehat{\Delta}_{K_4}=\frac{4}{3}P_\perp$ equals the elementary regular-simplex Gram matrix $G_{\mathrm{Cl},ij}=\langle v_i,v_j\rangle$ of the four unit tetrahedron vertex vectors (\texttt{C24}), with $r_{\mathrm{seed}}=1/4$ reflecting the uniform $1/4$ vertex weight. On the resulting finite $M_2(\mathbb{C})$ pure-projector family $\Pi^2=\Pi\in\mathcal{P}_1(M_2(\mathbb{C}))$, imposing Eq.~\eqref{eq:finite-recovery-completeness} and Eq.~\eqref{eq:primitive-extensivity} gives an explicit finite-dimensional illustration of the Uhlmann chordal relation $x_A=x_Q=2(1-\sqrt{F})$, while physical edge occupation in Nature continues to require all complete-edge premises \textup{(E1)--(E5)} and the seven-clause operational certificate \texttt{FOC-7} \textup{(F1)--(F7)} (\texttt{NATURE\_LEVEL\_CLOSURE = false}).
 
 \section{Conclusion}
 
